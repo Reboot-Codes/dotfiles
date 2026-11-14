@@ -53,6 +53,8 @@
     };
   };
 
+  security.pam.services.sudo_local.touchIdAuth = true;
+
   homebrew = {
     enable = true;
     enableZshIntegration = true;

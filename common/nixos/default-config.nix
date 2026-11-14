@@ -159,8 +159,8 @@ in
       syntaxHighlighting.enable = true;
 
       shellAliases = {
-        nix-update = "sudo nix flake update /etc/nixos && sudo nixos-rebuild switch --flake /etc/nixos# --impure -L --show-trace";
-        nix-rebuild = "sudo nixos-rebuild switch --flake /etc/nixos/# --impure -L --show-trace";
+        nix-update = "sudo nix flake update --flake /etc/nixos && sudo nixos-rebuild switch --flake /etc/nixos# --impure -L --show-trace";
+        nix-rebuild = "sudo nixos-rebuild switch --flake /etc/nixos# --impure -L --show-trace";
         nix-config = "sudo nvim /etc/nixos/configuration.nix";
         nix-clean = "sudo nix-collect-garbage -d; nix-store --gc";
         start-default-virtd-network = "sudo virsh net-start default";

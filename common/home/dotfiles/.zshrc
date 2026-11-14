@@ -107,7 +107,11 @@ if command -v nix-store &> /dev/null; then
       if [ ! -d "$flake_dir" ] && [ -d "$HOME/Projects/dotfiles" ]; then
         flake_dir="$HOME/Projects/dotfiles"
       fi
-      sudo nix flake update "$flake_dir" && nix-rebuild "$@"
+      if [ -w "$flake_dir" ] && { [ ! -e "$flake_dir/flake.lock" ] || [ -w "$flake_dir/flake.lock" ]; }; then
+        nix flake update --flake "$flake_dir" && nix-rebuild "$@"
+      else
+        sudo nix flake update --flake "$flake_dir" && nix-rebuild "$@"
+      fi
     else
       echo "Error: neither darwin-rebuild nor nixos-rebuild found." >&2
       return 1

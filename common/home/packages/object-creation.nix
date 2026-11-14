@@ -25,12 +25,13 @@
           --set GDK_BACKEND "x11"
       '';
     }))
+
+    (lib.hiPrio freecad)
+    openscad
   ];
 
   stable = with pkgs-stable; [
     # Object creation
-		openscad
-		(lib.hiPrio freecad)
     # brlcad
   ];
 in {
