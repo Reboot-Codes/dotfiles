@@ -9,7 +9,7 @@ let
     unshield
     spotify
     ytmdl
-    ipget
+    # ipget
     torsocks
     lbry
     guymager

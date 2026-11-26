@@ -72,7 +72,7 @@ in
       # shufflecake
       v4l2loopback
       systemtap
-      vendor-reset
+      # vendor-reset
       # rtl8852au
     ];
 
@@ -193,7 +193,10 @@ in
       libraries = import ../utils/nix-ld.nix { inherit pkgs pkgs-stable lib; };
     };
 
-    appimage.binfmt = true;
+    appimage = {
+      enable = true;
+      binfmt = true;
+    };
   };
 
   services = {
@@ -311,6 +314,8 @@ in
           "wheel"
           "docker"
         ] else lib.mkForce [
+          "input"
+          "uinput"
           "networkmanager"
           "wheel"
           "adbuser"

@@ -91,6 +91,7 @@ in
       "vfio_iommu_type1"
       "vfio_pci"
       "vfio_virqfd"
+      "uinput"
     ];
 
     # The only gpu we have right now *is* an Nvidia card... so...
@@ -186,12 +187,14 @@ in
           to = 48010;
         }
       ];
+
       allowedUDPPortRanges = [
         {
           from = 47998;
           to = 48010;
         }
       ];
+
       allowedTCPPorts = [
         3389
         4455
@@ -202,7 +205,7 @@ in
         1701
         9001
         4001
-        config.services.nix-serve.port
+        5000 # Nix-Serve / Harmonia
         45868
       ];
       allowedUDPPorts = [
@@ -484,9 +487,12 @@ in
       openFirewall = true;
     };
 
-    nix-serve = {
+    harmonia.cache = {
       enable = true;
-      secretKeyFile = "/var/secrets/cache-private-key.pem";
+      signKeyPaths = [ "/var/secrets/cache-private-key.pem" ];
+      settings = {
+        bind = "[::]:5000"; # Listens on all interfaces (IPv4 & IPv6) on port 5000
+      };
     };
 
     zerotierone = {
@@ -515,10 +521,21 @@ in
       ];
 
       extraRules = ''
+        # Windows HWAccel KVM
         SUBSYSTEM=="kvmfr", MODE="0660", GROUP="kvm"
+
+        # Let superusers just use USB however.
         SUBSYSTEM=="usb", MODE="0660", GROUP="wheel"
+
 				ACTION=="add", ATTR{idVendor}=="0bda", ATTR{idProduct}=="1a2b", RUN+="${lib.getExe pkgs.usb-modeswitch} -K -v 0bda -p 1a2b"
+
+				# Force flush bytes to usb block devices.
 				ACTION=="add", SUBSYSTEM=="block", SUBSYSTEMS=="usb", ATTR{bdi/max_bytes}="16777216", ATTR{bdi/strict_limit}="1"
+
+				# Rotatrix
+        KERNEL=="hidraw*", SUBSYSTEM=="hidraw", ATTRS{idVendor}=="2e8a", ATTRS{idProduct}=="1108", MODE="0660", TAG+="uaccess"
+        KERNEL=="event*", SUBSYSTEM=="input", MODE="0660", GROUP="input", TAG+="uaccess"
+        KERNEL=="uinput", SUBSYSTEM=="misc", OPTIONS+="static_node=uinput", MODE:="0660", GROUP:="input", TAG+="uaccess"
       '';
     };
 

@@ -19,8 +19,7 @@ let
     deno
     gh
     act
-    codeberg-cli
-    codeberg-pages
+    forgejo-cli
     lazygit
     zsh
     git

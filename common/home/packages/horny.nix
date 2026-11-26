@@ -1,10 +1,13 @@
 { pkgs, pkgs-stable, ... }: let
   unstable = with pkgs; [
     # Horny
+    cargo-mommy # TODO: Customize invocation properly.
+    hydrus
+  ];
+
+  stable = with pkgs-stable; [
     intiface-central
-    cargo-mommy
-    cargo-vibe # TODO: Customize invocation properly.
   ];
 in {
-  packages = unstable;
+  packages = unstable ++ stable;
 }

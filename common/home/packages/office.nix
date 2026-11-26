@@ -35,7 +35,8 @@ let
     gnome-obfuscate
     curtail
     xournalpp
-    lmstudio
+    (lib.hiPrio lmstudio)
+    lmstudio-bionic
 
     # Translation
     # whisper-ctranslate2
