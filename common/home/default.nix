@@ -1,4 +1,4 @@
-{ hostConfig, pkgs, pkgs-stable, pwndbg, nix-index-database, nixpkgs-xr ? null, ... }: {
+{ hostConfig, pkgs, pkgs-stable, pwndbg, nix-index-database, nixpkgs-xr ? null, sops-nix ? null, lib, ... }: {
   home-manager = {
     backupFileExtension = ".bak";
 
@@ -6,9 +6,9 @@
 
       imports = [
         ./home.nix
-				nix-index-database.homeModules.nix-index
+        nix-index-database.homeModules.nix-index
         (./configs + "/${hostConfig.systemType}.nix")
-      ];
+      ] ++ lib.optional (sops-nix != null) sops-nix.homeManagerModules.sops;
     };
   };
 }

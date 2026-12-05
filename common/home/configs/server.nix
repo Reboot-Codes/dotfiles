@@ -42,6 +42,8 @@
     vicinae.enable = lib.mkForce false;
     hyprlock.enable = lib.mkForce false;
     waybar.enable = lib.mkForce false;
+    opencode.enable = lib.mkForce false;
+    opencode.web.enable = lib.mkForce false;
   };
 
   wayland.windowManager.hyprland.enable = lib.mkForce false;

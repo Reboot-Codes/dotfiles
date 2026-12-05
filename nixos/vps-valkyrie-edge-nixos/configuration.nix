@@ -24,7 +24,11 @@
     tailscale.enable = true;
 
     openssh = {
-      settings.PermitRootLogin = "prohibit-password";
+      settings = {
+        PermitRootLogin = "prohibit-password";
+        PasswordAuthentication = false;
+        KbdInteractiveAuthentication = false;
+      };
     };
 
     caddy = {
@@ -32,7 +36,7 @@
 
       package = pkgs.caddy.withPlugins {
         plugins = [ "github.com/corazawaf/coraza-caddy/v2@v2.6.1" ];
-        hash = "sha256-0GToio6zXU4ezwvY+FwrRovdcDt7N+N1oWgK48x1pNM=";
+        hash = "sha256-RyOVAy4cnZkTzOjX5O97HVa38GugJgfZ2WhiW3wB6ok=";
       };
 
       globalConfig = ''

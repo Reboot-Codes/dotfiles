@@ -30,7 +30,23 @@ let
     (python313.withPackages (ps: [
       ps.rpyc
       ps.tkinter
+      # Anthropic document skills (docx, pdf, pptx, xlsx)
+      ps.pypdf
+      ps.pdfplumber
+      ps.reportlab
+      ps.pytesseract
+      ps.pdf2image
+      ps.python-docx
+      ps.python-pptx
+      ps.openpyxl
+      ps.pillow
+      ps.defusedxml
+      ps.lxml
     ]))
+    poppler-utils
+    qpdf
+    tesseract
+    nodejs
     filezilla
     powershell
     fzf
@@ -62,6 +78,15 @@ let
     rops
 		antigravity-ide
 		antigravity-cli
+		jq
+
+    # MCP servers
+    github-mcp-server
+    forgejo-mcp
+    mcp-nixos
+    mcp-language-server
+    mcp-server-fetch
+    playwright-mcp
   ];
 
   stable = with pkgs-stable; [

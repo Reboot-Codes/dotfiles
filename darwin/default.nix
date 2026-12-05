@@ -7,6 +7,9 @@
   pwndbg,
   nix-index-database,
   sops-nix,
+  mattpocock-skills,
+  anthropic-skills,
+  builderio-skills,
   ...
 }:
 let
@@ -47,12 +50,16 @@ in
         nix-index-database
         sops-nix
         nix-darwin
+        mattpocock-skills
+        anthropic-skills
+        builderio-skills
         ;
     };
 
     modules = [
       # Imported Flakes
       home-manager.darwinModules.home-manager
+      sops-nix.darwinModules.sops
 
       {
         home-manager = {
@@ -66,6 +73,9 @@ in
               pwndbg
               sops-nix
               nix-darwin
+              mattpocock-skills
+              anthropic-skills
+              builderio-skills
               ;
           };
         };

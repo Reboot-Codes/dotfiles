@@ -73,6 +73,21 @@
       url = "github:nix-darwin/nix-darwin/master";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+
+    mattpocock-skills = {
+      url = "github:mattpocock/skills/72188b29f453b07d5759c56e303e1542cb1cea92";
+      flake = false;
+    };
+
+    anthropic-skills = {
+      url = "github:anthropics/skills/c82f95bc9d46711013adb11f692bcd915f559ce0";
+      flake = false;
+    };
+
+    builderio-skills = {
+      url = "github:BuilderIO/skills/d5f5b84927772e670ec500ed0f3210c25b422243";
+      flake = false;
+    };
   };
 
   outputs =
@@ -93,7 +108,10 @@
       nixpkgs-xr,
       distro-grub-themes,
       sops-nix,
-      nix-darwin
+      nix-darwin,
+      mattpocock-skills,
+      anthropic-skills,
+      builderio-skills
     }:
     let
       forAllSystems = function:
@@ -121,6 +139,9 @@
           nixpkgs-xr
           distro-grub-themes
           sops-nix
+          mattpocock-skills
+          anthropic-skills
+          builderio-skills
           ;
       };
 
@@ -140,6 +161,9 @@
           nix-index-database
           nixpkgs-xr
           sops-nix
+          mattpocock-skills
+          anthropic-skills
+          builderio-skills
           ;
       };
 
@@ -153,6 +177,9 @@
           pwndbg
           nix-index-database
           sops-nix
+          mattpocock-skills
+          anthropic-skills
+          builderio-skills
           ;
       };
 

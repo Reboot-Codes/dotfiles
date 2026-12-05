@@ -14,6 +14,9 @@
   nixpkgs-xr,
   distro-grub-themes,
   sops-nix,
+  mattpocock-skills,
+  anthropic-skills,
+  builderio-skills,
   ...
 }:
 let
@@ -73,6 +76,9 @@ in
         nixpkgs-xr
         distro-grub-themes
         sops-nix
+        mattpocock-skills
+        anthropic-skills
+        builderio-skills
         ;
     };
 
@@ -103,6 +109,9 @@ in
               nixpkgs-xr
               sops-nix
               hostConfig
+              mattpocock-skills
+              anthropic-skills
+              builderio-skills
               ;
           };
         };

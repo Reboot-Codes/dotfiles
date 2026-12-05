@@ -45,6 +45,25 @@ in
     };
 
     secrets."logins/servers/zimaos/cifs" = { };
+    secrets."tokens/services/lm-studio/opencode" = {
+      owner = "reboot";
+    };
+    secrets."tokens/services/forgejo/opencode-pat" = {
+      owner = "reboot";
+    };
+    secrets."tokens/cloud/github/read-only" = {
+      owner = "reboot";
+    };
+    secrets."tokens/services/opencode/server-password" = { };
+
+    templates."opencode-web.env" = {
+      owner = "reboot";
+      path = "/run/secrets/opencode-web.env";
+      content = ''
+        OPENCODE_SERVER_USERNAME=reboot
+        OPENCODE_SERVER_PASSWORD=${config.sops.placeholder."tokens/services/opencode/server-password"}
+      '';
+    };
   };
 
   boot = {
@@ -207,6 +226,7 @@ in
         4001
         5000 # Nix-Serve / Harmonia
         45868
+        4096 # OpenCode Web
       ];
       allowedUDPPorts = [
         3389
@@ -518,6 +538,15 @@ in
     udev = {
       packages = with pkgs; [
         qmk-udev-rules
+        probe-rs-tools
+        (writeTextFile {
+          name = "rotatrix-udev-rules";
+          destination = "/etc/udev/rules.d/70-rotatrix.rules";
+          text = ''
+            # Rotatrix — grant the active desktop session r/w on the device's hidraw nodes.
+            KERNEL=="hidraw*", SUBSYSTEM=="hidraw", ATTRS{idVendor}=="2e8a", ATTRS{idProduct}=="1108", MODE="0660", TAG+="uaccess"
+          '';
+        })
       ];
 
       extraRules = ''
@@ -532,8 +561,6 @@ in
 				# Force flush bytes to usb block devices.
 				ACTION=="add", SUBSYSTEM=="block", SUBSYSTEMS=="usb", ATTR{bdi/max_bytes}="16777216", ATTR{bdi/strict_limit}="1"
 
-				# Rotatrix
-        KERNEL=="hidraw*", SUBSYSTEM=="hidraw", ATTRS{idVendor}=="2e8a", ATTRS{idProduct}=="1108", MODE="0660", TAG+="uaccess"
         KERNEL=="event*", SUBSYSTEM=="input", MODE="0660", GROUP="input", TAG+="uaccess"
         KERNEL=="uinput", SUBSYSTEM=="misc", OPTIONS+="static_node=uinput", MODE:="0660", GROUP:="input", TAG+="uaccess"
       '';
@@ -638,9 +665,9 @@ in
     # displayManager.sddm.enable = true; # Not broken anymore probably, I'm just too lazy to deal with it.
     spice-autorandr.enable = true;
 
-    avahi.publish = {
-      enable = true;
-      userServices = true;
+    avahi.settings.publish = {
+      "disable-user-service-publishing" = false;
+      "publish-addresses" = true;
     };
 
     # https://nixos.wiki/wiki/IOS
@@ -757,6 +784,8 @@ in
         pciutils
         dmidecode
         usbutils
+        probe-rs-tools
+        can-utils
         libva-utils
         pmutils
         refind
@@ -834,4 +863,7 @@ in
         qemu_full
       ]);
   };
+
+  users.groups.plugdev = { };
+  users.users.reboot.extraGroups = [ "plugdev" ];
 }

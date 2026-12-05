@@ -237,11 +237,11 @@ in
       nssmdns4 = true;
       nssmdns6 = true;
 
-      publish = {
-        enable = true;
-        domain = true;
-        addresses = true;
-        workstation = true;
+      settings.publish = {
+        "disable-publishing" = false;
+        "publish-domain" = true;
+        "publish-addresses" = true;
+        "publish-workstation" = true;
       };
     };
   }

@@ -335,9 +335,9 @@
     #   openFirewall = true;
     # };
 
-    avahi.publish = {
-      enable = true;
-      userServices = true;
+    avahi.settings.publish = {
+      "disable-user-service-publishing" = false;
+      "publish-addresses" = true;
     };
 
     # https://nixos.wiki/wiki/IOS

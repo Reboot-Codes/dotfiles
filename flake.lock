@@ -22,6 +22,40 @@
         "type": "github"
       }
     },
+    "anthropic-skills": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1796405336,
+        "narHash": "sha256-nRGOpLtU+chTbXIm5j9nKTLWFhGz4I16NF3f0GAZibU=",
+        "owner": "anthropics",
+        "repo": "skills",
+        "rev": "c82f95bc9d46711013adb11f692bcd915f559ce0",
+        "type": "github"
+      },
+      "original": {
+        "owner": "anthropics",
+        "repo": "skills",
+        "rev": "c82f95bc9d46711013adb11f692bcd915f559ce0",
+        "type": "github"
+      }
+    },
+    "builderio-skills": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1796256504,
+        "narHash": "sha256-o1sq2yV2izckcEdaCz3sSRTv7BfOEpFgztHnvCOBBD4=",
+        "owner": "BuilderIO",
+        "repo": "skills",
+        "rev": "d5f5b84927772e670ec500ed0f3210c25b422243",
+        "type": "github"
+      },
+      "original": {
+        "owner": "BuilderIO",
+        "repo": "skills",
+        "rev": "d5f5b84927772e670ec500ed0f3210c25b422243",
+        "type": "github"
+      }
+    },
     "chaotic": {
       "inputs": {
         "flake-schemas": "flake-schemas",
@@ -258,6 +292,23 @@
       "original": {
         "owner": "nix-community",
         "repo": "home-manager",
+        "type": "github"
+      }
+    },
+    "mattpocock-skills": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1796415126,
+        "narHash": "sha256-mdL7fHxpnChjBxbqMhaVFLDOl2fFvxrkH5nudCISols=",
+        "owner": "mattpocock",
+        "repo": "skills",
+        "rev": "72188b29f453b07d5759c56e303e1542cb1cea92",
+        "type": "github"
+      },
+      "original": {
+        "owner": "mattpocock",
+        "repo": "skills",
+        "rev": "72188b29f453b07d5759c56e303e1542cb1cea92",
         "type": "github"
       }
     },
@@ -581,11 +632,14 @@
     "root": {
       "inputs": {
         "aagl": "aagl",
+        "anthropic-skills": "anthropic-skills",
+        "builderio-skills": "builderio-skills",
         "chaotic": "chaotic",
         "disko": "disko",
         "distro-grub-themes": "distro-grub-themes",
         "flatpaks": "flatpaks",
         "home-manager": "home-manager_2",
+        "mattpocock-skills": "mattpocock-skills",
         "nix-darwin": "nix-darwin",
         "nix-index-database": "nix-index-database",
         "nixGL": "nixGL",
