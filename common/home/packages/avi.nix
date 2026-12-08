@@ -1,8 +1,43 @@
 { pkgs, pkgs-stable, ... }:
 let
+  kdenlivePythonBase = pkgs.python3.override {
+    packageOverrides = pyFinal: pyPrev:
+      pkgs.lib.optionalAttrs pkgs.stdenv.hostPlatform.isLinux {
+        torch = pyPrev.torch.override {
+          triton = pyPrev.triton-no-cuda;
+          rocmSupport = true;
+          cudaSupport = false;
+        };
+      };
+  };
+
+  kdenlivePython = kdenlivePythonBase.withPackages (
+    ps: with ps; [
+      # Object tracking (SAM2)
+      sam2
+      opencv-python
+
+      # Speech-to-Text (Whisper & SeamlessM4T)
+      openai-whisper
+      srt
+      sentencepiece
+      protobuf
+      transformers
+    ]
+  );
+
   unstable = with pkgs; [
     # A/V/I (check stable)
-    kdePackages.kdenlive
+    (symlinkJoin {
+      name = "kdenlive";
+      paths = [ kdePackages.kdenlive ];
+      nativeBuildInputs = [ makeWrapper ];
+      postBuild = ''
+        wrapProgram $out/bin/kdenlive \
+          --prefix PATH : "${kdenlivePython}/bin"
+      '';
+      meta = kdePackages.kdenlive.meta;
+    })
     glaxnimate
     audacity
     polyphone

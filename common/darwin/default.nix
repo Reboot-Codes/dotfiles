@@ -76,6 +76,7 @@
 
       # Util
       "vorssaint"
+      "macfuse"
     ];
 
     brews = [
@@ -83,6 +84,7 @@
       "neovim"
       "tmux"
 			"speedtest-go"
+			"yt-dlp"
     ];
   };
 }

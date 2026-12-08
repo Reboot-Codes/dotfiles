@@ -35,6 +35,7 @@
       "utm"
       "lm-studio"
       "antigravity-cli"
+      "opencode-desktop"
 
       # Coms
       "zoom"
@@ -44,9 +45,34 @@
       # Object creation
       "freecad"
       "orcaslicer"
+      "blender"
 
       # Games
       "prismlauncher"
+
+      # Media & Streaming
+      "iina"
+      "obs"
+      "spotify"
+      "vlc"
+
+      # Remote
+      "parsec"
+      "rustdesk"
+
+      # Notes & Util
+      "macpacker"
+      "macusb"
+      "obsidian"
+      "textream"
+    ];
+
+    brews = [
+      "ani-cli"
+      "exiftool"
+      "ffmpeg"
+      "ghidra"
+      "opencode"
     ];
   };
 }

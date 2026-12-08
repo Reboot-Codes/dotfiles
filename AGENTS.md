@@ -45,3 +45,17 @@ nixos-rebuild dry-build --flake .#vps-valkyrie-edge-nixos
 # macOS dry-run
 nix build .#darwinConfigurations.mba15-thor-osx.system --dry-run
 ```
+
+## Agent skills
+
+### Issue tracker
+
+Issues, when needed, are tracked in Forgejo (`Reboot-Codes/dotfiles` on `git.reboot-codes.com`), though most fixes are applied directly without filing issues. See `docs/agents/issue-tracker.md`.
+
+### Triage labels
+
+Default canonical triage labels (`needs-triage`, `needs-info`, `ready-for-agent`, `ready-for-human`, `wontfix`). See `docs/agents/triage-labels.md`.
+
+### Domain docs
+
+Single-context repo (`GLOSSARY.md` and `docs/adr/` at the repo root, created lazily when needed). See `docs/agents/domain.md`.
