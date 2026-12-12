@@ -43,6 +43,7 @@ let
     "temp-installer-nixos" = installISO;
 
     "vps-valkyrie-edge-nixos" = server // { useDisko = true; };
+    "rpi3b-valkyrie-print-nixos" = server // { system = "aarch64-linux"; };
   };
 in
 (nixpkgs.lib.genAttrs (builtins.attrNames hosts) (

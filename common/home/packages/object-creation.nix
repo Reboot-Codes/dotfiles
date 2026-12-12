@@ -14,6 +14,8 @@
 		openrocket
 		calculix-ccx
     kicad
+    cloudcompare
+    meshlab
 
     # TODO: Remove once 2.4.0(-beta) is pushed to nixpkgs?
     ((orca-slicer.override {
